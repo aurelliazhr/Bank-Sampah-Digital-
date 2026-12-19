@@ -10,7 +10,7 @@ public class DataInitializer {
             GrafRuteAngkut graf,
             String csvPath) {
 
-        // 1. Muat >= 20 data nasabah (dari CSV jika ada, jika tidak dari data bawaan)
+        // Data Nasabah
         File file = new File(csvPath);
         if (file.exists()) {
             try (BufferedReader br = new BufferedReader(new FileReader(file))) {
@@ -36,7 +36,7 @@ public class DataInitializer {
             muatNasabahDefault(bst);
         }
 
-        // 2. Jenis Sampah (Linked List)
+        // Linked List
         listSampah.insertBelakang(new JenisSampah("PL01", "Botol Plastik PET", 3500, 10));
         listSampah.insertBelakang(new JenisSampah("PL02", "Plastik Kemasan PP", 2200, 6));
         listSampah.insertBelakang(new JenisSampah("KR01", "Kardus Cokelat", 2000, 5));
@@ -45,13 +45,13 @@ public class DataInitializer {
         listSampah.insertBelakang(new JenisSampah("LG02", "Besi Tua Campur", 4500, 12));
         listSampah.insertBelakang(new JenisSampah("KC01", "Botol Kaca Bening", 1500, 4));
 
-        // 3. Armada Angkut (Circular Linked List)
+        // Circular Linked List
         circularTruk.insert("Truk Hijau 01 - Tim Pak Hendra");
         circularTruk.insert("Truk Hijau 02 - Tim Pak Dedi");
         circularTruk.insert("Pick-Up Unit 03 - Tim Mas Rizky");
         circularTruk.insert("Truk Kompak 04 - Tim Pak Wahyu");
 
-        // 4. Graf Berbobot (8 Simpul, 12 Sisi - Jaringan TPS ke TPA Banjarbakula)
+        // Graf Berbobot
         graf.tambahSisiDuaArah("Bank Sampah Melati (TPS 1)", "TPS Loktabat Utara", 2.4);
         graf.tambahSisiDuaArah("Bank Sampah Melati (TPS 1)", "TPS Kemuning", 1.8);
         graf.tambahSisiDuaArah("TPS Loktabat Utara", "TPS Mentaos", 2.1);
